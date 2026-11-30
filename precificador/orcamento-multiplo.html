@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#6a4535">
+<title>Pudim da Lud | Orçamentos com vários sabores</title>
+<style>
+:root{--bg:#faf7f1;--paper:#fffefa;--ink:#382920;--sub:#88796d;--line:#e9dfd4;--brown:#694334;--brown2:#8d5e47;--caramel:#d0a077;--success:#286b4d;--red:#a44435}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);font:14px/1.52 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink)}button,input,textarea{font:inherit}button{cursor:pointer}input,textarea{width:100%;border:1px solid #e5d9ce;background:white;color:#3c2d25;min-height:41px;border-radius:10px;padding:9px 11px}input:focus,textarea:focus{outline:2px solid #d9ad87;outline-offset:1px}input[type=number]{font-variant-numeric:tabular-nums}label{display:block;color:#6a5446;font-size:12px;font-weight:720;margin:0 0 6px}.shell{max-width:1280px;margin:0 auto;padding:0 25px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:23px 0 20px}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--brown)}.brand-icon{height:47px;width:47px;display:grid;place-items:center;border-radius:14px;color:#ffedd9;background:linear-gradient(130deg,#81533c,#b5865e);font:italic 30px Georgia,serif}.brand strong{display:block;font:700 22px Georgia,serif;letter-spacing:-.6px}.brand small{display:block;color:#a08d7a;font-size:10px;letter-spacing:1.1px}.links{display:flex;gap:8px;flex-wrap:wrap}.navlink{color:#815c45;background:white;border:1px solid var(--line);border-radius:11px;padding:10px 13px;text-decoration:none;font-size:12px;font-weight:740}.navlink.current{background:#f3e6d8;color:var(--brown)}.hero{background:radial-gradient(circle at 90% 0,#b3825f 0,#845440 45%,#624031 100%);color:#fff7ee;border-radius:23px;padding:32px 36px;display:flex;justify-content:space-between;gap:15px;align-items:center}.hero small{color:#f2cfac;letter-spacing:1.8px;font-weight:800;font-size:10px}.hero h1{font:500 clamp(28px,4vw,44px)/1.15 Georgia,serif;margin:8px 0 12px}.hero p{color:#f6e4d3;max-width:680px;line-height:1.7;margin:0}.hero-tag{background:#fff5e520;border:1px solid #f4dfce50;padding:12px 18px;border-radius:14px;flex-shrink:0;font-size:13px}.buttons{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 14px;border:1px solid transparent;border-radius:11px;font-weight:750;font-size:12px;min-height:40px;text-decoration:none}.btn.brown{background:var(--brown);color:white}.btn.light{background:#fff;border-color:var(--line);color:var(--brown)}.btn.soft{background:#f6e7d7;color:#75492f}.btn.danger{background:#fff7f5;color:var(--red);border-color:#f1d8d2}.btn:disabled{opacity:.45;cursor:not-allowed}.layout{display:grid;grid-template-columns:minmax(0,1fr) 355px;gap:20px;align-items:start;margin-top:20px}.surface{padding:24px;background:var(--paper);border:1px solid var(--line);border-radius:19px;box-shadow:0 7px 23px #51331f0a;margin-bottom:18px}.surface h2{margin:0 0 5px;font-size:19px;letter-spacing:-.4px;color:#523728}.desc{font-size:12px;color:var(--sub);margin:0 0 21px;line-height:1.6}.fieldgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.span2{grid-column:1/-1}.note{background:#fff5e8;color:#885c3d;border:1px solid #efddc5;border-radius:11px;padding:12px 14px;font-size:12px;line-height:1.55;margin:14px 0 0}.product{border:1px solid #e9dfd3;border-radius:15px;padding:19px;background:#fff; margin:0 0 15px}.product-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:15px}.product-title{font-size:14px;color:#523527;font-weight:800}.product .pill{border-radius:50px;background:#f8ebdd;color:#9b623a;font-size:10px;padding:5px 9px;font-weight:750}.product .minor-title{color:#a0856e;font-weight:850;font-size:10px;text-transform:uppercase;letter-spacing:1px;margin:16px 0 10px}.product .fieldgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.product input{font-size:13px;padding:8px}.product-summary{border-top:1px solid #eee1d5;margin-top:18px;padding-top:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#6e574b;font-size:12px}.product-summary strong{color:#633c2b}.subactions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:13px}.help{font-size:11px;color:#988577;margin:10px 0 0}.results{background:#473126;color:#f7ebe1;position:sticky;top:18px}.results h2{color:white}.results .desc{color:#d6bba9}.amount{font:700 clamp(34px,4vw,44px) Georgia,serif;color:#ffefdd;margin:10px 0 18px}.resrow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #715243;color:#e5d0c0;font-size:12px}.resrow strong{color:#fff3e6}.resrow.total{font-size:14px;font-weight:770;margin-top:5px}.positive{color:#b0e6bf!important}.negative{color:#ffb9af!important}.tiles{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:19px 0}.tile{background:#5a4033;border-radius:11px;padding:13px 10px}.tile span{font-size:10px;color:#d4b8a4;display:block}.tile strong{font-size:18px}.alert{border:1px solid #f1ddbc;background:#fff5e7;color:#885f3d;border-radius:11px;padding:13px;font-size:12px;margin:12px 0}.quote-preview{white-space:pre-wrap;background:#faf5ed;color:#6d4b37;border:1px dashed #d8c3ad;padding:18px;border-radius:12px;font:12px/1.65 ui-monospace,Consolas,monospace;word-break:break-word}.history-item{padding:15px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:13px;align-items:center}.history-item:last-child{border:0}.history-item strong{color:#624130}.history-item small{color:#88786b;display:block}.history-actions{display:flex;gap:5px;flex-wrap:wrap}.history-actions .btn{padding:7px 9px;min-height:32px}.muted{color:var(--sub)}.footer{text-align:center;font-size:11px;color:#a29386;padding:14px 0}.print-sheet{display:none}.hidden{display:none!important}
+@media(max-width:1060px){.layout{grid-template-columns:1fr}.results{position:static}.product .fieldgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.shell{padding:0 13px 35px}.hero{padding:24px 21px;display:block}.hero-tag{display:inline-block;margin-top:17px}.surface{padding:17px}.fieldgrid{grid-template-columns:1fr 1fr}.product{padding:14px}.product .fieldgrid{grid-template-columns:1fr 1fr}.btn{padding:10px 11px}.top{padding:14px 0}.brand strong{font-size:18px}.hero h1{font-size:32px}}
+@media(max-width:390px){.product .fieldgrid,.fieldgrid{grid-template-columns:1fr 1fr}.product input{padding:7px}.shell{padding:0 9px}.product{padding:11px}}
+@media print{@page{size:A4;margin:17mm}body{background:white;color:#33261f;-webkit-print-color-adjust:exact;print-color-adjust:exact}.shell,#status{display:none!important}.print-sheet{display:block!important;font-family:Arial,sans-serif}.print-header{border-bottom:3px solid #80543f;padding:0 0 19px;margin-bottom:28px}.print-header h1{font-size:28px;color:#65402e;font-family:Georgia,serif;margin:0}.print-header p{margin:5px 0;color:#906d52;font-size:11px}.print-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;background:#fbf4eb;padding:17px 15px;border-radius:12px;margin:20px 0 30px}.print-grid strong{font-size:10px;color:#7a5944;text-transform:uppercase}.print-grid p{font-size:13px;margin:7px 0 0}.print-sheet table{width:100%;border-collapse:collapse;font-size:12px}.print-sheet th{background:#f2e5d7;color:#734b34;text-align:left;padding:13px 9px}.print-sheet td{border-bottom:1px solid #eadfD5;padding:15px 9px}.print-sheet .right{text-align:right}.print-sheet .sum{font-size:20px;font-weight:bold;text-align:right;margin:28px 0;color:#523425}.print-sheet .note{background:white;border:0;border-top:1px solid #eadccf;border-radius:0;padding:20px 0;color:#56463b}.print-sheet .footerprint{margin-top:65px;text-align:center;border-top:1px solid #e9dcd0;padding-top:16px;color:#8a7060;font-size:11px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+  <a class="brand" href="index.html"><span class="brand-icon">L</span><span><strong>Pudim da Lud</strong><small>ATELIÊ DE PREÇOS</small></span></a>
+  <nav class="links"><a class="navlink" href="index.html">Precificador individual</a><span class="navlink current">Vários sabores</span></nav>
+</header>
+<div class="hero"><div><small>ORÇAMENTOS PERSONALIZADOS</small><h1>Todos os sabores.<br>Um só orçamento.</h1><p>Combine vários pudins, tamanhos e valores. Saiba quanto cada sabor custa e entregue ao cliente um orçamento profissional em PDF, sem revelar seus custos internos.</p></div><span class="hero-tag">🍮 Pedido com vários itens</span></div>
+<div class="layout">
+  <main>
+    <section class="surface"><h2>Informações da encomenda</h2><p class="desc">Personalize os dados antes de enviar ao cliente.</p>
+      <div class="fieldgrid">
+       <div><label for="client">Nome do cliente</label><input id="client" data-order="client"></div>
+       <div><label for="occasion">Evento ou ocasião</label><input id="occasion" data-order="occasion"></div>
+       <div><label for="deliveryDate">Data da entrega (opcional)</label><input type="date" id="deliveryDate" data-order="deliveryDate"></div>
+       <div><label for="budgetDate">Data do orçamento</label><input type="date" id="budgetDate" data-order="budgetDate"></div>
+       <div class="span2"><label for="notes">Observações para o cliente</label><textarea rows="2" id="notes" data-order="notes" placeholder="Ex.: entrega e pagamento a combinar"></textarea></div>
+      </div>
+    </section>
+    <section class="surface"><h2>Sabores e produtos</h2><p class="desc">Cada linha tem seu próprio rendimento, custo da receita, embalagem e valor de venda. Use qualquer volume em ml.</p>
+      <div id="products"></div>
+      <div class="buttons"><button type="button" class="btn brown" id="addItem">+ Adicionar sabor / pudim</button><button type="button" class="btn light" id="restoreExample">Restaurar exemplo do Plínio</button><button type="button" class="btn light" id="clearItems">Novo orçamento em branco</button></div>
+      <p class="note">Os valores de ingredientes e mão de obra do exemplo são estimativas. Confira seus custos e o rendimento real antes de aceitar uma encomenda. Se houver itens do mesmo sabor, o sistema soma os volumes para calcular as receitas necessárias.</p>
+    </section>
+    <section class="surface"><h2>Entrega, taxas e margem</h2><p class="desc">Esses valores afetam o resultado total. Margem desejada é a porcentagem do preço de venda, não um acréscimo sobre o custo.</p>
+       <div class="fieldgrid">
+       <div><label for="deliveryCharged">Entrega cobrada do cliente (R$)</label><input id="deliveryCharged" data-order="deliveryCharged" type="number" step=".01" min="0"></div>
+       <div><label for="deliveryCost">Custo da entrega (R$)</label><input id="deliveryCost" data-order="deliveryCost" type="number" step=".01" min="0"></div>
+       <div><label for="discount">Desconto total (R$)</label><input id="discount" data-order="discount" type="number" step=".01" min="0"></div>
+       <div><label for="fixedCost">Outros custos fixos (R$)</label><input id="fixedCost" data-order="fixedCost" type="number" step=".01" min="0"></div>
+       <div><label for="fee">Taxa de pagamento (%)</label><input id="fee" data-order="fee" type="number" step=".1" min="0"></div>
+       <div><label for="margin">Margem de referência (%)</label><input id="margin" data-order="margin" type="number" step="1" min="0" max="95"></div>
+       </div>
+    </section>
+    <section class="surface"><h2>Orçamento para o cliente</h2><p class="desc">O cliente visualiza apenas produtos, quantidades, preços e condições combinadas.</p>
+      <div id="preview" class="quote-preview"></div>
+      <div class="buttons" style="margin-top:16px">
+        <button type="button" class="btn brown" id="printBtn">Imprimir / Salvar PDF</button>
+        <button type="button" class="btn light" id="copyBtn">Copiar mensagem</button>
+        <button type="button" class="btn light" id="whatsBtn">Enviar no WhatsApp</button>
+        <button type="button" class="btn soft" id="saveBtn">Salvar orçamento</button>
+      </div>
+    </section>
+    <section class="surface"><h2>Histórico e backup</h2><p class="desc">Os orçamentos ficam salvos apenas neste navegador. Faça backup para evitar perdas.</p>
+      <div class="buttons"><button type="button" class="btn light" id="exportBtn">Exportar backup</button><button type="button" class="btn light" id="importBtn">Importar backup</button><input type="file" id="importFile" accept=".json,application/json" hidden></div>
+      <div id="history"></div>
+    </section>
+  </main>
+  <aside class="surface results">
+    <h2>Resumo financeiro</h2><p class="desc">Resultado da encomenda, com todos os sabores.</p>
+    <small>FATURAMENTO TOTAL</small><div id="totalAmount" class="amount">R$ 0,00</div>
+    <div class="resrow"><span>Ingredientes</span><strong id="ingredientsAmount"></strong></div>
+    <div class="resrow"><span>Forminhas e embalagens</span><strong id="packagingAmount"></strong></div>
+    <div class="resrow"><span>Selos e decoração</span><strong id="sealAmount"></strong></div>
+    <div class="resrow"><span>Mão de obra / energia</span><strong id="laborAmount"></strong></div>
+    <div class="resrow"><span>Outros custos / entrega</span><strong id="extrasAmount"></strong></div>
+    <div class="resrow"><span>Taxas de pagamento</span><strong id="feeAmount"></strong></div>
+    <div class="resrow total"><span>CUSTO TOTAL</span><strong id="costAmount"></strong></div>
+    <div class="tiles"><div class="tile"><span>SOBRA ESTIMADA</span><strong class="positive" id="profitAmount"></strong></div><div class="tile"><span>MARGEM REAL</span><strong id="marginAmount"></strong></div></div>
+    <div class="resrow"><span>Unidades</span><strong id="unitsAmount"></strong></div>
+    <div class="resrow"><span>Receitas necessárias</span><strong id="batchesAmount"></strong></div>
+    <div id="warnings" class="alert hidden"></div>
+    <div class="note">Os custos do exemplo são estimativas; impostos, perdas e outros gastos só estarão incluídos se você informá-los. O orçamento para o cliente não revela este painel.</div>
+  </aside>
+</div>
+<div class="footer">@pudim_dalud • WhatsApp (62) 98651-6120 • Dados salvos neste dispositivo</div>
+</div>
+<div id="printSheet" class="print-sheet"></div>
+<div id="status" aria-live="polite" style="position:fixed;bottom:16px;right:15px;max-width:300px;background:#493126;color:white;padding:11px 15px;border-radius:10px;display:none"></div>
+<script>
+(function(){
+"use strict";
+var KEY="pudim-da-lud-orcamentos-multissabores-v1";
+var today=function(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+function sampleItem(flavor,recipeCost){return {flavor:flavor,qty:25,ml:80,price:10,recipeCost:recipeCost,yieldMl:1200,loss:0,packaging:1.50,seal:.37,labor:1.20,extra:0};}
+function sample(){return {client:"Plínio Henrique",occasion:"Aniversário",deliveryDate:"",budgetDate:today(),notes:"50 pudins em forminhas individuais de 80 ml, vedadas com selo de alumínio. Data de entrega e pagamento a combinar.",items:[sampleItem("Tradicional",24.29),sampleItem("Leite Ninho",23.76)],deliveryCharged:0,deliveryCost:0,discount:0,fixedCost:0,fee:0,margin:50,history:[]};}
+function blankItem(){return {flavor:"Novo sabor",qty:1,ml:80,price:0,recipeCost:0,yieldMl:1200,loss:0,packaging:0,seal:0,labor:0,extra:0};}
+function clone(a){return JSON.parse(JSON.stringify(a));}
+function money(v){return (Number.isFinite(v)?v:0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});}
+function dec(v){return (Number.isFinite(v)?v:0).toLocaleString("pt-BR",{maximumFractionDigits:2});}
+function num(v){var n=Number(v);return Number.isFinite(n)?Math.max(0,n):0;}
+function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(x){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x];});}
+function el(x){return document.getElementById(x);}
+function message(txt){var p=el("status");p.textContent=txt;p.style.display="block";setTimeout(function(){p.style.display="none"},3300);}
+var state;try{state=JSON.parse(localStorage.getItem(KEY))||sample()}catch(e){state=sample()}
+if(!Array.isArray(state.items))state.items=sample().items;
+if(!Array.isArray(state.history))state.history=[];
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){message("Não foi possível salvar automaticamente. Exporte um backup.")}}
+function field(key,value,index){var numkeys=["qty","ml","price","recipeCost","yieldMl","loss","packaging","seal","labor","extra","deliveryCharged","deliveryCost","discount","fixedCost","fee","margin"];var parsed=numkeys.indexOf(key)>=0?(value===""?0:Number(value)):value;if(index==null)state[key]=parsed;else state.items[index][key]=parsed;}
+var inputs=[["flavor","Sabor","text"],["qty","Unidades","number"],["ml","Tamanho (ml)","number"],["price","Venda por pudim (R$)","number"],["recipeCost","Custo da receita (R$)","number"],["yieldMl","Rendimento da receita (ml)","number"],["loss","Perdas (%)","number"],["packaging","Forminha/embalagem (R$)","number"],["seal","Selo ou tampa (R$)","number"],["labor","Mão de obra/energia (R$)","number"],["extra","Outro custo por pudim (R$)","number"]];
+function inputField(item,index,def){var type=def[2],value=item[def[0]];return '<div><label>'+esc(def[1])+'</label><input data-item="'+index+'" data-prop="'+esc(def[0])+'" type="'+type+'" '+(type==="number"?'min="0" step="any" ':'')+'value="'+esc(value)+'"></div>';}
+function renderProducts(){
+el("products").innerHTML=state.items.map(function(item,i){
+var top=inputs.slice(0,4).map(function(x){return inputField(item,i,x)}).join("");
+var bottom=inputs.slice(4).map(function(x){return inputField(item,i,x)}).join("");
+return '<div class="product"><div class="product-top"><div><div class="product-title">'+(i+1)+'. '+esc(item.flavor||"Novo produto")+'</div><span class="pill">'+esc(dec(num(item.ml)))+' ml</span></div><button type="button" class="btn danger" data-remove="'+i+'">Excluir</button></div><div class="fieldgrid">'+top+'</div><div class="minor-title">Custos de produção (por receita e por unidade)</div><div class="fieldgrid">'+bottom+'</div><div class="product-summary" id="product-summary-'+i+'"></div><div class="subactions"><button type="button" class="btn soft" data-suggest="'+i+'">Aplicar preço sugerido</button></div></div>';
+}).join("");
+}
+function calc(source){
+var warnings=[],rows=[],grouped={},items=source.items||[];
+items.forEach(function(item,i){
+var qty=Math.floor(Number(item.qty)),ml=Number(item.ml),recipeCost=Number(item.recipeCost),yieldMl=Number(item.yieldMl),loss=Number(item.loss);
+if(!(qty>0&&ml>0&&yieldMl>0&&recipeCost>=0&&loss>=0&&loss<100)||!Number.isFinite(recipeCost)){warnings.push("Revise quantidade, tamanho e receita do item "+(i+1)+".")}
+var volume=Math.max(0,qty)*Math.max(0,ml);
+var k=String(item.flavor||"").trim().toLowerCase()+"|"+recipeCost+"|"+yieldMl+"|"+loss;
+if(!grouped[k])grouped[k]={volume:0,recipeCost:recipeCost,yieldMl:yieldMl,loss:loss,items:[]};
+grouped[k].volume+=volume;grouped[k].items.push(i);
+rows.push({i:i,qty:Math.max(0,qty),ml:Math.max(0,ml),volume:volume,ingredient:0,batches:0,packageCost:0,sealCost:0,laborCost:0,otherCost:0,cost:0,sales:0,profit:0,suggested:0});
+});
+var batches=0,rate=Math.max(0,Math.min(99.9,num(source.fee)))/100;
+Object.keys(grouped).forEach(function(key){
+var g=grouped[key],effective=num(g.yieldMl)*(1-num(g.loss)/100);
+var count=effective>0?Math.ceil(g.volume/effective):0;
+var ingredientTotal=count*num(g.recipeCost);batches+=count;
+g.items.forEach(function(i){rows[i].batches=count;rows[i].ingredient=g.volume>0?ingredientTotal*(rows[i].volume/g.volume):0;});
+});
+var total=0,ingredients=0,packaging=0,seals=0,labor=0,others=0;
+rows.forEach(function(row,i){
+var x=items[i];row.packageCost=row.qty*num(x.packaging);row.sealCost=row.qty*num(x.seal);row.laborCost=row.qty*num(x.labor);row.otherCost=row.qty*num(x.extra);
+row.cost=row.ingredient+row.packageCost+row.sealCost+row.laborCost+row.otherCost;
+row.sales=row.qty*num(x.price);row.profit=row.sales-row.cost-row.sales*rate;
+row.suggested=(num(source.margin)/100+rate)<1&&row.qty>0?Math.ceil((row.cost/row.qty)/(1-num(source.margin)/100-rate)*2)/2:null;
+total+=row.sales;ingredients+=row.ingredient;packaging+=row.packageCost;seals+=row.sealCost;labor+=row.laborCost;others+=row.otherCost;
+});
+var deliveryCharged=num(source.deliveryCharged),discount=num(source.discount);
+var gross=Math.max(0,total+deliveryCharged-discount),paymentFee=gross*rate;
+var fixed=num(source.fixedCost)+num(source.deliveryCost);
+var cost=ingredients+packaging+seals+labor+others+paymentFee+fixed;
+var profit=gross-cost,margin=gross?profit/gross*100:0;
+if(items.length===0)warnings.push("Adicione pelo menos um produto.");
+if(items.some(function(x){return !x.flavor||!x.flavor.trim()}))warnings.push("Informe o nome de todos os sabores.");
+if(items.some(function(x){return Number(x.price)<0||!Number.isFinite(Number(x.price))}))warnings.push("Verifique os preços de venda.");
+return {rows:rows,batches:batches,units:rows.reduce(function(a,r){return a+r.qty},0),ingredients:ingredients,packaging:packaging,seals:seals,labor:labor,others:others,fixed:fixed,gross:gross,paymentFee:paymentFee,cost:cost,profit:profit,margin:margin,warnings:warnings,discount:discount,deliveryCharged:deliveryCharged};
+}
+function quote(source,c){
+var out=["🍮 *PUDIM DA LUD*","*ORÇAMENTO DE ENCOMENDA*",""];
+if(source.client)out.push("*Cliente:* "+source.client);
+if(source.occasion)out.push("*Evento:* "+source.occasion);
+if(source.deliveryDate)out.push("*Entrega:* "+new Date(source.deliveryDate+"T12:00:00").toLocaleDateString("pt-BR"));
+out.push("");
+source.items.forEach(function(item){
+out.push("• "+Math.floor(num(item.qty))+"× Pudim "+String(item.flavor||"artesanal")+" ("+dec(num(item.ml))+" ml): "+money(Math.floor(num(item.qty))*num(item.price))+" ("+money(num(item.price))+"/un.)");
+});
+if(c.deliveryCharged)out.push("Entrega: "+money(c.deliveryCharged));
+if(c.discount)out.push("Desconto: -"+money(c.discount));
+out.push("","*TOTAL: "+money(c.gross)+"*");
+if(source.notes)out.push("","Observações: "+source.notes);
+out.push("","Pudim da Lud ❤️","WhatsApp: (62) 98651-6120","Instagram: @pudim_dalud");
+return out.join("\n");
+}
+function renderSummary(){
+var c=calc(state);function show(id,value){el(id).textContent=value}
+show("totalAmount",money(c.gross));show("ingredientsAmount",money(c.ingredients));show("packagingAmount",money(c.packaging));show("sealAmount",money(c.seals+c.others));show("laborAmount",money(c.labor));show("extrasAmount",money(c.fixed));show("feeAmount",money(c.paymentFee));show("costAmount",money(c.cost));show("profitAmount",money(c.profit));show("marginAmount",dec(c.margin)+"%");show("unitsAmount",String(c.units));show("batchesAmount",String(c.batches));
+el("profitAmount").className=c.profit>=0?"positive":"negative";
+el("warnings").className=c.warnings.length?"alert":"hidden";
+el("warnings").textContent=c.warnings.join(" ");
+el("preview").textContent=c.warnings.length?"Preencha os campos obrigatórios para montar um orçamento válido.":quote(state,c);
+["printBtn","copyBtn","whatsBtn","saveBtn"].forEach(function(id){el(id).disabled=c.warnings.length>0});
+c.rows.forEach(function(r,i){var itemEl=el("product-summary-"+i);if(itemEl)itemEl.innerHTML='<span>Custo: <strong>'+money(r.cost)+'</strong></span><span>Sobra do sabor*: <strong>'+money(r.profit)+'</strong></span><span>Sugestão: <strong>'+(r.suggested===null?"Indisponível":money(r.suggested))+'</strong>/un.</span><span>Receitas do sabor: <strong>'+r.batches+'</strong></span>';});
+return c;
+}
+function populate(){
+document.querySelectorAll("[data-order]").forEach(function(x){x.value=state[x.dataset.order]==null?"":state[x.dataset.order]});
+renderProducts();renderSummary();renderHistory();
+}
+function safeDate(d){return d?new Date(d+"T12:00:00").toLocaleDateString("pt-BR"):"A combinar"}
+function printQuote(source,c){
+var rows=source.items.map(function(x){return '<tr><td>Pudim '+esc(x.flavor)+' ('+esc(dec(num(x.ml)))+' ml)</td><td>'+Math.floor(num(x.qty))+'</td><td class="right">'+money(num(x.price))+'</td><td class="right">'+money(num(x.price)*Math.floor(num(x.qty)))+'</td></tr>'}).join("");
+var date=safeDate(source.budgetDate||today());
+el("printSheet").innerHTML='<div class="print-header"><h1>Pudim da Lud</h1><p>FEITO COM CARINHO, EM CADA DETALHE</p><p>ORÇAMENTO DE ENCOMENDA</p></div>'+
+'<div class="print-grid"><div><strong>Cliente / evento</strong><p>'+esc(source.client||"Não informado")+'</p><p>'+esc(source.occasion||"")+'</p></div><div><strong>Data do orçamento</strong><p>'+esc(date)+'</p><strong>Data da entrega</strong><p>'+esc(safeDate(source.deliveryDate))+'</p></div></div>'+
+'<table><thead><tr><th>Produto</th><th>Qtd.</th><th class="right">Unitário</th><th class="right">Total</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+(c.deliveryCharged?'<p style="text-align:right">Entrega: '+money(c.deliveryCharged)+'</p>':'')+
+(c.discount?'<p style="text-align:right">Desconto: -'+money(c.discount)+'</p>':'')+
+'<div class="sum">TOTAL: '+money(c.gross)+'</div>'+
+(source.notes?'<div class="note"><strong>Observações:</strong><br>'+esc(source.notes).replace(/\n/g,"<br>")+'</div>':'')+
+'<div class="footerprint">Pudim da Lud • WhatsApp (62) 98651-6120 • Instagram @pudim_dalud<br>Obrigada pela preferência!</div>';
+window.print();
+}
+function renderHistory(){
+el("history").innerHTML=state.history.length?state.history.map(function(h,i){return '<div class="history-item"><div><strong>'+esc(h.data.client||"Cliente não informado")+'</strong><small>'+esc(h.data.occasion||"Encomenda")+' · '+esc(h.savedAt.split("T")[0])+' · '+money(h.total)+'</small></div><div class="history-actions"><button class="btn soft" data-history="load" data-index="'+i+'">Abrir</button><button class="btn light" data-history="print" data-index="'+i+'">PDF</button><button class="btn danger" data-history="remove" data-index="'+i+'">Excluir</button></div></div>'}).join(""):'<p class="muted" style="margin-top:15px">Nenhum orçamento salvo ainda.</p>';
+}
+document.addEventListener("input",function(e){
+var x=e.target;if(x.dataset&&x.dataset.order){field(x.dataset.order,x.value);persist();renderSummary();}
+else if(x.dataset&&x.dataset.item!=null&&x.dataset.prop){var index=Number(x.dataset.item);if(!state.items[index])return;field(x.dataset.prop,x.value,index);persist();renderSummary();}
+});
+document.addEventListener("click",function(e){
+var b=e.target.closest("[data-remove],[data-suggest],[data-history]");if(!b)return;
+if(b.dataset.remove!=null){if(state.items.length===1&&!confirm("Excluir o único item do pedido?"))return;state.items.splice(Number(b.dataset.remove),1);persist();renderProducts();renderSummary();}
+if(b.dataset.suggest!=null){var i=Number(b.dataset.suggest),c=calc(state),s=c.rows[i].suggested;if(s===null){message("Ajuste a margem e taxas para receber uma sugestão.");return;}state.items[i].price=s;persist();renderProducts();renderSummary();}
+if(b.dataset.history){var i=Number(b.dataset.index),h=state.history[i];if(!h)return;if(b.dataset.history==="load"){var old=state.history;state=clone(h.data);state.history=old;persist();populate();window.scrollTo({top:0,behavior:"smooth"});}if(b.dataset.history==="print")printQuote(h.data,calc(h.data));if(b.dataset.history==="remove"&&confirm("Excluir este registro?")){state.history.splice(i,1);persist();renderHistory();}}
+});
+el("addItem").addEventListener("click",function(){state.items.push(blankItem());persist();renderProducts();renderSummary();});
+el("restoreExample").addEventListener("click",function(){if(!confirm("Restaurar o exemplo do Plínio Henrique? O orçamento atual será substituído, mas o histórico será mantido."))return;var history=state.history;state=sample();state.history=history;persist();populate();});
+el("clearItems").addEventListener("click",function(){if(!confirm("Criar um novo orçamento em branco? O histórico será mantido."))return;var history=state.history;state=sample();state.client="";state.occasion="";state.notes="";state.items=[blankItem()];state.history=history;persist();populate();});
+el("printBtn").addEventListener("click",function(){var c=renderSummary();if(!c.warnings.length)printQuote(state,c)});
+function copy(text){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){message("Mensagem copiada para o WhatsApp.")},function(){fallbackCopy(text)})}else fallbackCopy(text)}
+function fallbackCopy(text){var a=document.createElement("textarea");a.value=text;document.body.appendChild(a);a.select();try{document.execCommand("copy");message("Mensagem copiada.")}catch(e){message("Copie o orçamento na caixa acima.")}a.remove();}
+el("copyBtn").addEventListener("click",function(){var c=calc(state);if(!c.warnings.length)copy(quote(state,c));});
+el("whatsBtn").addEventListener("click",function(){var c=calc(state);if(!c.warnings.length)window.open("https://wa.me/?text="+encodeURIComponent(quote(state,c)),"_blank","noopener");});
+el("saveBtn").addEventListener("click",function(){var c=calc(state);if(c.warnings.length)return;state.history.unshift({savedAt:new Date().toISOString(),data:clone(Object.assign({},state,{history:[]})),total:c.gross});persist();renderHistory();message("Orçamento salvo neste navegador.");});
+el("exportBtn").addEventListener("click",function(){var blob=new Blob([JSON.stringify({version:1,app:"Pudim da Lud — Orçamentos",data:state},null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="pudim-da-lud-orcamentos-backup.json";a.click();setTimeout(function(){URL.revokeObjectURL(url)},1000);});
+el("importBtn").addEventListener("click",function(){el("importFile").click()});
+el("importFile").addEventListener("change",function(e){var file=e.target.files[0];if(!file)return;file.text().then(function(txt){var j=JSON.parse(txt),data=j.data||j;if(!Array.isArray(data.items)||!Array.isArray(data.history))throw Error("Invalid");if(confirm("Substituir este orçamento e histórico pelos dados do backup?")){state=data;persist();populate();message("Backup restaurado.");}}).catch(function(){message("Arquivo de backup inválido.");});e.target.value="";});
+populate();persist();
+})();
+</script>
+</body>
+</html>
