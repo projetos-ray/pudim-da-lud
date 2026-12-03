@@ -246,10 +246,15 @@ nav.links a:hover{color:var(--gold-light);border-color:var(--gold);}
 
 /* ---------- Menu ---------- */
 .menu-section{padding:64px 0 40px;}
-.catalog-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:680px;margin:0 auto 30px;}
+.catalog-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:680px;margin:0 auto 30px;}
 .catalog-tab{display:flex;align-items:center;justify-content:center;gap:9px;padding:13px 18px;border:1.5px solid var(--line);border-radius:14px;background:var(--paper);color:var(--brown-deep);font-weight:700;font-size:15px;cursor:pointer;box-shadow:var(--shadow-sm);transition:border-color .18s,background .18s,color .18s,transform .18s;}
 .catalog-tab:hover{border-color:var(--caramel);transform:translateY(-1px);}
 .catalog-tab.active{background:var(--caramel);border-color:var(--caramel);color:#fff;}
+.catalog-tab[data-catalog="natal"]:not(.active){background:#f9eee3;border-color:#d9b28f;color:#723321;}
+.natal-photo img{object-position:center 55%;}
+.natal-note{display:flex;flex-direction:column;gap:3px;margin:0 0 8px;padding:0 14px 12px;font-size:.8rem;line-height:1.35;color:var(--brown-deep);}
+.natal-note a{color:#723321;text-decoration:underline;text-underline-offset:2px;font-weight:700;}
+@media(max-width:480px){.catalog-tabs{gap:8px}.catalog-tab{gap:4px;padding:11px 4px;font-size:13px}}
 .menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;}
 .flavor-card{
   background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
@@ -726,6 +731,7 @@ footer{background:var(--brown-deep);color:#E9D7B4;padding:44px 0 26px;font-size:
       <p id="catalogDescription">Selecione o tamanho e adicione ao carrinho. Você pode ajustar a quantidade antes de finalizar.</p>
     </div>
     <div class="catalog-tabs" id="catalogTabs" aria-label="Escolha o catálogo">
+      <button class="catalog-tab" type="button" data-catalog="natal" aria-pressed="false"><span aria-hidden="true">🎄</span> Natal</button>
       <button class="catalog-tab active" type="button" data-catalog="pudins" aria-pressed="true"><span aria-hidden="true">🍮</span> Pudins</button>
       <button class="catalog-tab" type="button" data-catalog="geleias" aria-pressed="false"><span aria-hidden="true">🍓</span> Geleias</button>
     </div>
@@ -983,6 +989,9 @@ const SIZES = {
 
 /* Cardápio e preços oficiais — 80 / 150 / 250 / 500 / 1100 ml. */
 const FLAVORS = [
+  { id:"natal-panetone", natal:true, nome:"Pudim de Panetone", desc:"Pudim cremoso com panetone e frutas cristalizadas.", img:"assets/pudim-natal-panetone.webp", defaultSize:"1100g", sizeLabels:{"1100g":"1,100 kg"}, precos:{"1100g":100.00} },
+  { id:"natal-chocotone", natal:true, nome:"Pudim de Chocotone", desc:"Pudim cremoso com chocotone e gotas de chocolate.", img:"assets/pudim-natal-chocotone.webp", defaultSize:"1100g", sizeLabels:{"1100g":"1,100 kg"}, precos:{"1100g":100.00} },
+
   { id:"limao-siciliano", gourmet:true, nome:"Pudim de Limão Siciliano", desc:"Gourmet, cremoso e refrescante, com o sabor cítrico do limão siciliano.", img:"assets/pudim-limao-siciliano-site-v2.svg", precos:{"80":13.00,"150":18.00,"250":32.00,"500":57.00,"1100":99.00} },
   { id:"frutas-vermelhas", gourmet:true, nome:"Pudim de Leite Ninho com Geleia de Frutas Vermelhas", desc:"Base de Leite Ninho com geleia artesanal de amora, framboesa, mirtilo e morango.", img:"assets/pudim-frutas-vermelhas-v3.jpg", precos:{"80":15.00,"150":20.00,"250":34.00,"500":59.00,"1100":100.00} },
   { id:"ninho-geleia-morango", novidade:true, nome:"Pudim de Leite Ninho com Geleia de Morango", desc:"Base cremosa de Leite Ninho com geleia artesanal de morango.", img:"assets/pudim-ninho-geleia-morango-reto.jpg", precos:{"80":15.00,"150":20.00,"250":34.00,"500":59.00,"1100":100.00} },
@@ -1010,7 +1019,7 @@ let cart = JSON.parse(localStorage.getItem("pudimLudCart") || "[]")
   });
 let selectedSize = {}; // sabor.id -> "80"/"250"/"500"/"1100" escolhido no card antes de adicionar
 let selectedPay = "";
-let activeCatalog = "pudins";
+let activeCatalog = new URLSearchParams(location.search).get("catalogo") === "natal" ? "natal" : "pudins";
 
 function saveCart(){ localStorage.setItem("pudimLudCart", JSON.stringify(cart)); }
 function fmt(v){ return "R$ " + v.toFixed(2).replace(".", ","); }
@@ -1024,7 +1033,7 @@ function getSizeLabel(flavor, size){
 const menuGrid = document.getElementById("menuGrid");
 
 function renderMenu(){
-  const visibleFlavors = FLAVORS.filter(f => activeCatalog === "geleias" ? f.id.startsWith("geleia-") : !f.id.startsWith("geleia-"));
+  const visibleFlavors = FLAVORS.filter(f => activeCatalog === "natal" ? f.natal : !f.natal && (activeCatalog === "geleias" ? f.id.startsWith("geleia-") : !f.id.startsWith("geleia-")));
   menuGrid.innerHTML = visibleFlavors.map(f => {
     if(!selectedSize[f.id]) selectedSize[f.id] = f.defaultSize || "250";
     const sizeButtons = Object.keys(f.precos).map(s => `
@@ -1035,7 +1044,7 @@ function renderMenu(){
     `).join("");
     return `
       <div class="flavor-card${f.gourmet ? ' gourmet' : ''}${f.novidade ? ' featured' : ''}">
-        <div class="flavor-photo${f.indisponivel ? ' is-unavailable' : ''}">
+        <div class="flavor-photo${f.natal ? ' natal-photo' : ''}${f.indisponivel ? ' is-unavailable' : ''}">
           <img src="${f.img}" alt="${f.nome}" loading="lazy">
           ${f.gourmet ? '<span class="gourmet-badge">Pudim Gourmet</span>' : ''}
           ${f.novidade ? '<span class="new-badge">Novidade</span>' : ''}
@@ -1047,11 +1056,12 @@ function renderMenu(){
         </div>
         <div class="size-block">
           <button class="size-block-label" type="button" data-size-toggle="${f.id}" aria-expanded="false">
-            <span>${f.defaultSize ? `Pote de ${getSizeLabel(f, selectedSize[f.id])}` : 'Escolher tamanho'}</span>
+            <span>${f.natal ? getSizeLabel(f, selectedSize[f.id]) : f.defaultSize ? `Pote de ${getSizeLabel(f, selectedSize[f.id])}` : 'Escolher tamanho'}</span>
             <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
           </button>
           <div class="size-toggle" data-flavor-group="${f.id}" hidden>${sizeButtons}</div>
         </div>
+        ${f.natal ? `<div class="natal-note"><span>500 ml sob encomenda</span><a href="https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(`Olá! Qual é o valor e a disponibilidade do ${f.nome} de 500 ml para o Natal?`)}" target="_blank" rel="noopener noreferrer" aria-label="Consultar ${f.nome} de 500 ml pelo WhatsApp">Consultar no WhatsApp</a></div>` : ''}
         <div class="flavor-bottom">
           <span class="price-tag" id="price-${f.id}">${fmt(f.precos[selectedSize[f.id]])}</span>
           <button class="add-btn" data-add="${f.id}"${f.indisponivel ? ' disabled style="opacity:.5;cursor:not-allowed;"' : ''}>
@@ -1063,22 +1073,25 @@ function renderMenu(){
     `;
   }).join("");
 }
-renderMenu();
-
-document.getElementById("catalogTabs").addEventListener("click", (e) => {
-  const tab = e.target.closest("[data-catalog]");
-  if(!tab) return;
-  activeCatalog = tab.dataset.catalog;
-  document.querySelectorAll("[data-catalog]").forEach(button => {
-    const isActive = button === tab;
+function selectCatalog(catalog){
+  activeCatalog = catalog;
+  document.querySelectorAll("#catalogTabs [data-catalog]").forEach(button => {
+    const isActive = button.dataset.catalog === catalog;
     button.classList.toggle("active", isActive);
     button.setAttribute("aria-pressed", String(isActive));
   });
-  document.getElementById("catalogTitle").textContent = activeCatalog === "pudins" ? "Nossos pudins" : "Nossas geleias";
-  document.getElementById("catalogDescription").textContent = activeCatalog === "pudins"
-    ? "Selecione o tamanho e adicione ao carrinho. Você pode ajustar a quantidade antes de finalizar."
-    : "Escolha sua geleia artesanal e adicione ao carrinho.";
+  document.getElementById("catalogTitle").textContent = {pudins:"Nossos pudins",geleias:"Nossas geleias",natal:"Especiais de Natal"}[catalog];
+  document.getElementById("catalogDescription").textContent = {
+    pudins:"Selecione o tamanho e adicione ao carrinho. Você pode ajustar a quantidade antes de finalizar.",
+    geleias:"Escolha sua geleia artesanal e adicione ao carrinho.",
+    natal:"Panetone e chocotone feitos sob encomenda para a sua ceia."
+  }[catalog];
   renderMenu();
+}
+selectCatalog(activeCatalog);
+document.getElementById("catalogTabs").addEventListener("click", (e) => {
+  const tab = e.target.closest("[data-catalog]");
+  if(tab) selectCatalog(tab.dataset.catalog);
 });
 
 menuGrid.addEventListener("click", (e) => {
