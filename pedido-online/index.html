@@ -8,6 +8,15 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Delivery Pudim da Lud">
   <meta name="description" content="Peça seu pudim artesanal da Pudim da Lud.">
+  <link rel="canonical" href="https://projetos-ray.github.io/pudim-da-lud/pedido-online/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Encomendas | Pudim da Lud">
+  <meta property="og:description" content="Monte seu pedido de pudins e geleias artesanais e confirme pelo WhatsApp.">
+  <meta property="og:url" content="https://projetos-ray.github.io/pudim-da-lud/pedido-online/">
+  <meta property="og:image" content="https://projetos-ray.github.io/pudim-da-lud/assets/pudim-tradicional-site.jpg">
+  <meta property="og:image:alt" content="Pudim artesanal da Pudim da Lud">
+  <meta name="twitter:card" content="summary_large_image">
   <title>Pudim da Lud | Peça pelo WhatsApp</title>
   <link rel="apple-touch-icon" sizes="180x180" href="/pudim-da-lud/assets/apple-touch-icon-entrega.png?v=20261024">
   <link rel="icon" type="image/png" sizes="32x32" href="/pudim-da-lud/assets/favicon-entrega.png?v=20261024">
@@ -51,13 +60,19 @@
     .natal-card .product-art img{object-position:center 55%}
     .natal-note{display:flex;flex-direction:column;gap:3px;margin:0 0 9px;font-size:.75rem;line-height:1.35;color:#3b1d08}
     .natal-note a{color:#723321;text-decoration:underline;text-underline-offset:2px;font-weight:700}
+    .hero-layout{max-width:1050px;margin:24px auto 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,340px);align-items:center;gap:36px;position:relative;z-index:1}
+    .hero-layout .hero-copy{margin:0}
+    .hero-product{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:24px;border:1px solid #f8d77c99;box-shadow:0 22px 48px #0005;transform:rotate(2deg)}
+    .hero-order-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:18px;padding:10px 20px;border-radius:999px;background:var(--rose);color:var(--wine);font-weight:800;text-decoration:none}
+    .hero-order-link:hover{filter:brightness(1.06)}
+    @media(max-width:780px){.hero-layout{grid-template-columns:1fr;gap:22px}.hero-product{max-width:420px;aspect-ratio:4/3;justify-self:center;transform:none}}
   </style>
 </head>
 <body>
   <div class="top-note">FEITOS SOB ENCOMENDA · PRAZO CONFIRMADO PELO WHATSAPP</div>
   <header class="cover">
     <div class="brand"><img class="logo" src="../assets/logo-site.jpg" alt="Logo Pudim da Lud"><div><div class="brand-name">Pudim da Lud</div><div class="brand-tag">Um carinho em forma de pudim</div></div></div>
-    <div class="hero-copy"><small>Artesanais, cremosos e feitos com carinho</small><h1>Seu momento doce começa aqui.</h1><p>Escolha seu sabor e tamanho. A gente confirma o prazo e os detalhes do pedido pelo WhatsApp.</p><div class="hero-pills"><span class="pill">🍮 Sabores artesanais</span><span class="pill">📦 Encomendas</span><a class="pill" href="https://wa.me/5562986516120?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido%20na%20Pudim%20da%20Lud%20%F0%9F%8D%AE" target="_blank" rel="noopener noreferrer">💬 Pedido pelo WhatsApp</a></div></div>
+    <div class="hero-layout"><div class="hero-copy"><small>Artesanais, cremosos e feitos com carinho</small><h1>Seu momento doce começa aqui.</h1><p>Escolha seu pudim e o tamanho ideal. Confirmamos os detalhes pelo WhatsApp.</p><a class="hero-order-link" href="#section-title">Escolher meu pudim</a><div class="hero-pills"><span class="pill">🍮 Sabores artesanais</span><span class="pill">📦 Encomendas</span><a class="pill" href="https://wa.me/5562986516120?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido%20na%20Pudim%20da%20Lud%20%F0%9F%8D%AE" target="_blank" rel="noopener noreferrer">💬 Pedido pelo WhatsApp</a></div></div><img class="hero-product" src="../assets/pudim-tradicional-site.jpg" alt="Pudim tradicional artesanal com calda de caramelo" width="1100" height="1100" fetchpriority="high" decoding="async"></div>
   </header>
   <main>
 
@@ -101,14 +116,54 @@
       {name:'Geleia de Maracujá',category:'Geleias',image:'../assets/geleia-maracuja-site.jpg',desc:'Geleia artesanal de maracujá. Pote com 270 g.',prices:{'Pote 270 g':25}},
     ];
     const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-    const catalogs=['Natal','Pudins','Geleias']; let catalog=new URLSearchParams(location.search).get('catalogo')==='natal'?'Natal':'Pudins',query='',selected=null,cart=[];
+    const productIds={
+      'Pudim de Panetone':'natal-panetone','Pudim de Chocotone':'natal-chocotone',
+      'Pudim de Leite Ninho com Geleia de Frutas Vermelhas':'frutas-vermelhas',
+      'Pudim de Limão Siciliano':'limao-siciliano',
+      'Pudim de Leite Ninho com Geleia de Morango':'ninho-geleia-morango',
+      'Pudim Tradicional':'tradicional','Pudim de Café':'cafe',
+      'Pudim de Chocolate 50% Cacau':'chocolate','Pudim de Leite Ninho':'leite-ninho',
+      'Pudim de Ovomaltine':'ovomaltine','Pudim de Maracujá':'maracuja',
+      'Geleia de Frutas Vermelhas':'geleia-frutas-vermelhas',
+      'Geleia de Morango':'geleia-morango','Geleia de Maracujá':'geleia-maracuja'
+    };
+    const sizeCodes={'80 ml':'80','150 ml':'150','250 ml':'250','500 ml':'500','1.100 ml':'1100','1,100 kg':'1100g','Pote 270 g':'270'};
+    const sizeLabels=Object.fromEntries(Object.entries(sizeCodes).map(([label,code])=>[code,label]));
+    function loadCart(){
+      let saved=[];
+      try{saved=JSON.parse(localStorage.getItem('pudimLudCart')||'[]')}catch{return []}
+      if(!Array.isArray(saved))return [];
+      return saved.flatMap(item=>{
+        const name=item.nome||item.name,product=products.find(p=>p.name===name);
+        const size=item.ml||sizeLabels[item.size]||item.size,price=product?.prices[size],qty=Number(item.qty);
+        return product&&price!=null&&Number.isInteger(qty)&&qty>0?[{name,size,price,qty}]:[];
+      });
+    }
+    function saveCart(){
+      localStorage.setItem('pudimLudCart',JSON.stringify(cart.map(item=>{
+        const flavorId=productIds[item.name],size=sizeCodes[item.size];
+        return {key:`${flavorId}-${size}`,flavorId,nome:item.name,size,ml:item.size,preco:item.price,qty:item.qty};
+      })));
+    }
+    const catalogs=['Natal','Pudins','Geleias']; let catalog=new URLSearchParams(location.search).get('catalogo')==='natal'?'Natal':'Pudins',query='',selected=null,cart=loadCart();
     const $=s=>document.querySelector(s);let imageReturnFocus=null;
     function renderFilters(){ $('#filters').innerHTML=catalogs.map(c=>`<button type="button" class="filter ${c===catalog?'active':''}" data-catalog="${c}" aria-pressed="${c===catalog}"><span aria-hidden="true">${{Natal:'🎄',Pudins:'🍮',Geleias:'🍓'}[c]}</span>${c}</button>`).join(''); }
-    function productArt(p){return p.image?`<img src="${p.image}" alt="${p.name}" loading="lazy">`:`<div class="flavor-art ${p.artTone}" role="img" aria-label="Ilustração de ${p.name}"><span>🍮</span><b aria-hidden="true">${p.artIcon}</b></div>`;}
-    function renderProducts(){const shown=products.filter(p=>(catalog==='Pudins'?!['Geleias','Natal'].includes(p.category):p.category===catalog)&&p.name.toLowerCase().includes(query.toLowerCase()));$('#result-count').textContent=`${shown.length} ${shown.length===1?'produto':'produtos'}`;$('#section-title').textContent=catalog==='Natal'?'Especiais de Natal':'Nosso cardápio';$('#search').placeholder=catalog==='Geleias'?'Busque por uma geleia':'Busque por um sabor de pudim';$('#products').innerHTML=shown.length?shown.map((p)=>`<article class="card${p.category==='Natal'?' natal-card':''}"><div class="product-art"><button type="button" class="zoom-trigger" data-zoom="${p.name}" aria-label="Ampliar imagem de ${p.name}">${productArt(p)}</button><span class="art-label">Feito sob encomenda</span></div><div class="card-body"><h3>${p.name}</h3><div class="desc">${p.desc}</div><div class="price-line"><span class="from">${p.category==='Natal'?'1,100 kg':'A partir de'}</span><span class="price">${money(Math.min(...Object.values(p.prices)))}</span></div>${p.category==='Natal'?`<div class="natal-note"><span>500 ml sob encomenda</span><a href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Olá! Qual é o valor e a disponibilidade do ${p.name} de 500 ml para o Natal?`)}" target="_blank" rel="noopener noreferrer" aria-label="Consultar ${p.name} de 500 ml pelo WhatsApp">Consultar no WhatsApp</a></div>`:''}<button class="add" data-product="${p.name}">${p.category==='Geleias'?'Ver produto':'Escolher tamanho'}</button></div></article>`).join(''):`<div class="empty">Não encontramos ${catalog==='Geleias'?'essa geleia':'esse pudim'}. Tente outra busca.</div>`; }
-    function openProduct(name){selected=products.find(p=>p.name===name);$('#modal-name').textContent=selected.name;$('#modal-desc').textContent=selected.desc;$('#modal-image').hidden=!selected.image;$('#modal-placeholder').hidden=!!selected.image;if(selected.image){$('#modal-image').src=selected.image;$('#modal-image').alt=selected.name;}else{$('#modal-placeholder').className=`flavor-art modal-placeholder ${selected.artTone}`;$('#modal-placeholder').setAttribute('aria-label',`Ilustração de ${selected.name}`);$('#modal-placeholder').innerHTML=`<span>🍮</span><b aria-hidden="true">${selected.artIcon}</b>`;}$('#size-list').innerHTML=Object.entries(selected.prices).map(([size,price],i)=>`<div class="size-row"><div class="size-desc">${size}<small>${size==='Pote 270 g'?'Pote de geleia':size==='80 ml'?'Porção individual':size==='150 ml'?'Porção individual':size==='250 ml'?'Para compartilhar':'Ideal para compartilhar'}</small></div><span class="size-price">${money(price)}</span><div class="stepper"><button type="button" data-step="-1" data-index="${i}" aria-label="Diminuir">−</button><b id="qty-${i}">0</b><button type="button" data-step="1" data-index="${i}" aria-label="Aumentar">+</button></div></div>`).join('');$('#modal-subtotal').textContent=money(0);$('#product-overlay').classList.add('show');$('#product-overlay').dataset.qty=JSON.stringify(Object.keys(selected.prices).map(()=>0)); }
+    function productArt(p){return p.image?`<img src="${p.image}" alt="${p.name}" loading="lazy" decoding="async">`:`<div class="flavor-art ${p.artTone}" role="img" aria-label="Ilustração de ${p.name}"><span>🍮</span><b aria-hidden="true">${p.artIcon}</b></div>`;}
+    const christmasNames=['Pudim de Panetone','Pudim de Chocotone','Pudim Tradicional','Pudim de Leite Ninho','Pudim de Leite Ninho com Geleia de Frutas Vermelhas','Pudim de Chocolate 50% Cacau'];
+    function visibleProducts(){
+      if(catalog==='Natal') return christmasNames.map(name=>products.find(p=>p.name===name)).filter(Boolean).map(p=>p.category==='Natal'?p:{...p,category:'Natal',prices:{'1.100 ml':p.prices['1.100 ml']}});
+      return products.filter(p=>catalog==='Geleias'?p.category==='Geleias':!['Geleias','Natal'].includes(p.category));
+    }
+    function renderProducts(){
+      const shown=visibleProducts().filter(p=>p.name.toLowerCase().includes(query.toLowerCase()));
+      $('#result-count').textContent=`${shown.length} ${shown.length===1?'produto':'produtos'}`;
+      $('#section-title').textContent=catalog==='Natal'?'Especiais de Natal':'Nosso cardápio';
+      $('#search').placeholder=catalog==='Geleias'?'Busque por uma geleia':'Busque por um sabor de pudim';
+      $('#products').innerHTML=shown.length?shown.map(p=>`<article class="card${p.category==='Natal'?' natal-card':''}"><div class="product-art"><button type="button" class="zoom-trigger" data-zoom="${p.name}" aria-label="Ampliar imagem de ${p.name}">${productArt(p)}</button><span class="art-label">Feito sob encomenda</span></div><div class="card-body"><h3>${p.name}</h3><div class="desc">${p.desc}</div><div class="price-line"><span class="from">${Object.keys(p.prices)[0]}</span><span class="price">${money(Object.values(p.prices)[0])}</span></div>${p.category==='Natal'?`<div class="natal-note"><span>500 ml sob encomenda</span><a href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Olá! Qual é o valor e a disponibilidade do ${p.name} de 500 ml para o Natal?`)}" target="_blank" rel="noopener noreferrer" aria-label="Consultar ${p.name} de 500 ml pelo WhatsApp">Consultar no WhatsApp</a></div>`:''}<button class="add" data-product="${p.name}">${p.category==='Geleias'?'Ver produto':'Escolher tamanho'}</button></div></article>`).join(''):`<div class="empty">Não encontramos ${catalog==='Geleias'?'essa geleia':'esse pudim'}. Tente outra busca.</div>`;
+    }
+    function openProduct(name){selected=visibleProducts().find(p=>p.name===name);$('#modal-name').textContent=selected.name;$('#modal-desc').textContent=selected.desc;$('#modal-image').hidden=!selected.image;$('#modal-placeholder').hidden=!!selected.image;if(selected.image){$('#modal-image').src=selected.image;$('#modal-image').alt=selected.name;}else{$('#modal-placeholder').className=`flavor-art modal-placeholder ${selected.artTone}`;$('#modal-placeholder').setAttribute('aria-label',`Ilustração de ${selected.name}`);$('#modal-placeholder').innerHTML=`<span>🍮</span><b aria-hidden="true">${selected.artIcon}</b>`;}$('#size-list').innerHTML=Object.entries(selected.prices).map(([size,price],i)=>`<div class="size-row"><div class="size-desc">${size}<small>${size==='Pote 270 g'?'Pote de geleia':size==='80 ml'?'Porção individual':size==='150 ml'?'Porção individual':size==='250 ml'?'Para compartilhar':'Ideal para compartilhar'}</small></div><span class="size-price">${money(price)}</span><div class="stepper"><button type="button" data-step="-1" data-index="${i}" aria-label="Diminuir">−</button><b id="qty-${i}">0</b><button type="button" data-step="1" data-index="${i}" aria-label="Aumentar">+</button></div></div>`).join('');$('#modal-subtotal').textContent=money(0);$('#product-overlay').classList.add('show');$('#product-overlay').dataset.qty=JSON.stringify(Object.keys(selected.prices).map(()=>0)); }
     function changeQty(i,delta){let q=JSON.parse($('#product-overlay').dataset.qty);q[i]=Math.max(0,q[i]+delta);$('#product-overlay').dataset.qty=JSON.stringify(q);$('#qty-'+i).textContent=q[i];$('#modal-subtotal').textContent=money(q.reduce((sum,count,index)=>sum+count*Object.values(selected.prices)[index],0));}
-    function addSelection(){const q=JSON.parse($('#product-overlay').dataset.qty);if(!q.some(count=>count>0)){alert('Escolha pelo menos um tamanho para continuar.');return}Object.entries(selected.prices).forEach(([size,price],i)=>{if(q[i]){let item=cart.find(x=>x.name===selected.name&&x.size===size);if(item)item.qty+=q[i];else cart.push({name:selected.name,size,price,qty:q[i]});}});close('product-overlay');renderCartButton();}
+    function addSelection(){const q=JSON.parse($('#product-overlay').dataset.qty);if(!q.some(count=>count>0)){alert('Escolha pelo menos um tamanho para continuar.');return}Object.entries(selected.prices).forEach(([size,price],i)=>{if(q[i]){let item=cart.find(x=>x.name===selected.name&&x.size===size);if(item)item.qty+=q[i];else cart.push({name:selected.name,size,price,qty:q[i]});}});saveCart();close('product-overlay');renderCartButton();}
     function total(){return cart.reduce((s,i)=>s+i.price*i.qty,0)}
     function renderCartButton(){const count=cart.reduce((s,i)=>s+i.qty,0);$('#open-cart').disabled=count===0;$('#cart-count').textContent=`${count} ${count===1?'item':'itens'}`;$('#cart-total').textContent=money(total());}
     function renderCart(){if(!cart.length){$('#cart-list').innerHTML='<div class="empty">Seu pedido ainda está vazio.</div>'}else{$('#cart-list').innerHTML=cart.map((i,index)=>`<div class="cart-item"><strong>${i.name} · ${i.size}</strong><button class="remove" data-remove="${index}">Remover</button><small>${i.qty} × ${money(i.price)} · <b>${money(i.qty*i.price)}</b></small></div>`).join('')}$('#checkout-total').textContent=money(total());}
@@ -119,7 +174,8 @@
     $('#products').addEventListener('click',e=>{const z=e.target.closest('[data-zoom]');if(z){const art=z.querySelector('.flavor-art, img');if(art)openImage(art);return}const b=e.target.closest('[data-product]');if(b)openProduct(b.dataset.product)});$('#modal-image').addEventListener('click',e=>openImage(e.currentTarget));$('#modal-placeholder').addEventListener('click',e=>openImage(e.currentTarget));$('#image-lightbox').addEventListener('click',e=>{if(e.target.id==='image-lightbox'||e.target.id==='lightbox-close')closeImage()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#image-lightbox').classList.contains('show'))closeImage()});
     $('#size-list').addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(b)changeQty(+b.dataset.index,+b.dataset.step)});
     $('#add-selection').addEventListener('click',addSelection);$('#open-cart').addEventListener('click',()=>{renderCart();$('#cart-overlay').classList.add('show')});
-    document.body.addEventListener('click',e=>{const c=e.target.closest('[data-close]');if(c)close(c.dataset.close);const r=e.target.closest('[data-remove]');if(r){cart.splice(+r.dataset.remove,1);renderCart();renderCartButton()}});
+    document.body.addEventListener('click',e=>{const c=e.target.closest('[data-close]');if(c)close(c.dataset.close);const r=e.target.closest('[data-remove]');if(r){cart.splice(+r.dataset.remove,1);saveCart();renderCart();renderCartButton()}});
+    window.addEventListener('storage',e=>{if(e.key==='pudimLudCart'){cart=loadCart();renderCartButton();if($('#cart-overlay').classList.contains('show'))renderCart();}});
     $('#search').addEventListener('input',e=>{query=e.target.value;renderProducts()});
     $('#fulfillment').addEventListener('change',e=>{const show=e.target.value==='Entrega';$('#address-wrap').hidden=!show;$('#address').required=show});
     $('#checkout-form').addEventListener('submit',e=>{e.preventDefault();if(!cart.length)return;const name=$('#customer-name').value.trim(),phone=$('#customer-phone').value.trim(),fulfillment=$('#fulfillment').value,address=$('#address').value.trim(),date=$('#date').value,payment=$('#payment').value,notes=$('#notes').value.trim();const lines=cart.map(i=>`• ${i.qty}x ${i.name} (${i.size}) — ${money(i.qty*i.price)}`).join('\n');const dateText=date?new Date(date+'T12:00:00').toLocaleDateString('pt-BR'):'A combinar';let msg=`Olá! Quero fazer um pedido na Pudim da Lud 🍮\n\n*Meu pedido:*\n${lines}\n\n*Subtotal:* ${money(total())}\n*Nome:* ${name}${phone?'\n*Celular:* '+phone:''}\n*Recebimento:* ${fulfillment}${fulfillment==='Entrega'?'\n*Endereço:* '+address:''}\n*Data desejada:* ${dateText}\n*Pagamento:* ${payment}${notes?'\n*Observações:* '+notes:''}\n\nPode confirmar a disponibilidade, o prazo e a taxa de entrega?`;window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,'_blank','noopener')});
