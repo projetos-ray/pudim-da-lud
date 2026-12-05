@@ -1681,6 +1681,33 @@ document.getElementById("year").textContent = new Date().getFullYear();
   overlay.addEventListener("click", (e) => { if(e.target === overlay) closeLightbox(); });
   document.addEventListener("keydown", (e) => { if(e.key === "Escape") closeLightbox(); });
 })();
+
+// Depoimentos avançam sozinhos; interação do visitante assume o controle.
+(() => {
+  const gallery = document.querySelector('.proof-gallery');
+  if (!gallery || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cards = [...gallery.querySelectorAll('figure')];
+  if (cards.length < 2) return;
+  let pausedByUser = false;
+  let hovered = false;
+  let focused = false;
+  let index = 0;
+  const pause = () => { pausedByUser = true; };
+  gallery.addEventListener('mouseenter', () => { hovered = true; });
+  gallery.addEventListener('mouseleave', () => { hovered = false; });
+  gallery.addEventListener('focusin', () => { focused = true; });
+  gallery.addEventListener('focusout', () => { focused = gallery.contains(document.activeElement); });
+  gallery.addEventListener('pointerdown', pause, { passive: true });
+  gallery.addEventListener('touchstart', pause, { passive: true });
+  gallery.addEventListener('click', pause);
+  gallery.addEventListener('wheel', pause, { passive: true });
+  gallery.addEventListener('keydown', pause);
+  window.setInterval(() => {
+    if (pausedByUser || hovered || focused || document.hidden || gallery.scrollWidth <= gallery.clientWidth) return;
+    index = (index + 1) % cards.length;
+    gallery.scrollTo({ left: index === 0 ? 0 : cards[index].offsetLeft - gallery.offsetLeft, behavior: 'smooth' });
+  }, 4000);
+})();
 </script>
 </body>
 </html>
