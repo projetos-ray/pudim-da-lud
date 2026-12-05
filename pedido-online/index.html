@@ -65,6 +65,7 @@
     .hero-product{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:24px;border:1px solid #f8d77c99;box-shadow:0 22px 48px #0005;transform:rotate(2deg)}
     .hero-order-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:18px;padding:10px 20px;border-radius:999px;background:var(--rose);color:var(--wine);font-weight:800;text-decoration:none}
     .hero-order-link:hover{filter:brightness(1.06)}
+    .favors{display:grid;grid-template-columns:minmax(190px,280px) minmax(0,1fr);align-items:center;gap:24px;margin:32px 0;padding:18px;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.favors img{display:block;width:100%;height:265px;object-fit:cover;object-position:center 53%;border-radius:13px}.favors h2{font:700 clamp(22px,3vw,30px) Georgia,serif;color:var(--wine);margin:0 0 10px}.favors p{margin:0 0 12px;color:var(--muted);line-height:1.55}.favors a{display:inline-flex;justify-content:center;align-items:center;min-height:44px;padding:11px 18px;background:var(--caramel);color:white;text-decoration:none;border-radius:12px;font-weight:750}.favors a:focus-visible{outline:3px solid #243c80;outline-offset:3px}@media(max-width:620px){.favors{grid-template-columns:1fr}.favors img{height:250px}}
     @media(max-width:780px){.hero-layout{grid-template-columns:1fr;gap:22px}.hero-product{max-width:420px;aspect-ratio:4/3;justify-self:center;transform:none}}
   </style>
 </head>
@@ -82,6 +83,7 @@
     <nav class="filters" id="filters" aria-label="Escolha o catálogo"></nav>
     <label class="searchbar"><span>⌕</span><input id="search" type="search" placeholder="Busque por um sabor" aria-label="Buscar no catálogo"></label>
     <section class="grid" id="products" aria-live="polite"></section>
+    <section class="favors" aria-labelledby="favors-title"><img src="../assets/lembrancinha-pudim-40ml.webp" alt="Lembrancinha de pudim em pote de vidro de 40 ml, com flores, laço e colher" width="898" height="1600" loading="lazy" decoding="async"><div><h2 id="favors-title">Lembrancinhas de pudim de 40 ml</h2><p>Para aniversários, casamentos e confraternizações. Potes de vidro feitos sob encomenda para presentear seus convidados.</p><p>Consulte sabores, personalização, quantidade, prazo e valor conforme o evento.</p><a href="https://wa.me/5562986516120?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20lembrancinhas%20de%20pudim%20em%20potes%20de%2040%20ml%20para%20um%20evento." target="_blank" rel="noopener noreferrer">Pedir orçamento pelo WhatsApp</a></div></section>
     <div class="notice"><strong>Como funciona:</strong> escolha os pudins, revise o carrinho e envie seu pedido pelo WhatsApp. A taxa de entrega e o prazo serão confirmados no atendimento.</div>
   </main>
   <div class="bottom-cart"><button class="cart-open" id="open-cart" disabled><span>Ver pedido</span><span class="cart-count" id="cart-count">0 itens</span><span class="cart-total" id="cart-total">R$ 0,00</span></button></div>
