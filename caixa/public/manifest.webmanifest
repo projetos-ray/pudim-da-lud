@@ -1,0 +1,23 @@
+{
+  "name": "Caixa Pudim da Lud",
+  "short_name": "Caixa Pudim",
+  "description": "Controle compartilhado de vendas e gastos do Pudim da Lud.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#121212",
+  "theme_color": "#181818",
+  "icons": [
+    {
+      "src": "/icone-caixa-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icone-caixa-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
